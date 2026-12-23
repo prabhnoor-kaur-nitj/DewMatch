@@ -258,11 +258,14 @@ def persist():
 
 def keep(name):
     def save():
-        ss[f"p_{name}"] = ss[f"w_{name}"]
+        w_key = f"w_{name}"
+        if w_key in ss:
+            ss[f"p_{name}"] = ss[w_key]
     return save
 
 def cats_changed():
-    ss["p_cats"] = ss["w_cats"]
+    if "w_cats" in ss:
+        ss["p_cats"] = ss["w_cats"]
     ss.pop("w_subs", None)
 
 def clear_filters():
