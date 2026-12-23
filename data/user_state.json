@@ -1,0 +1,40 @@
+{
+ "shelf": {
+  "D37": [
+   "AM",
+   "PM"
+  ],
+  "D36": [
+   "AM"
+  ],
+  "D30": [
+   "AM"
+  ],
+  "D32": [
+   "AM",
+   "PM"
+  ],
+  "D15": [
+   "PM"
+  ]
+ },
+ "page": "Explore",
+ "p_cats": [],
+ "p_subs": [],
+ "p_skin": "Normal",
+ "p_price": [
+  100,
+  5000
+ ],
+ "p_rating": 0.0,
+ "p_excl": [],
+ "p_custom": "",
+ "p_concern": "Pigmentation / Dark Spots",
+ "p_qskin": "Normal",
+ "p_budget": 1000,
+ "p_search": "",
+ "p_pick": "D92",
+ "p_tskin": [],
+ "p_tconcern": [],
+ "p_season": "Humid Summer / Monsoon"
+}

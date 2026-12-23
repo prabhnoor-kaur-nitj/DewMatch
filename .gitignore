@@ -1,0 +1,3 @@
+data/*.csv
+!data/processed_products.csv
+__pycache__/
