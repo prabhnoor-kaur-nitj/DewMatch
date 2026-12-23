@@ -490,7 +490,7 @@ def sticker(body):
     return f'<svg width="64" height="64" viewBox="0 0 80 80" aria-hidden="true"><g stroke="#fff" stroke-width="6" stroke-linejoin="round" paint-order="stroke">{body}</g></svg>'
 
 STICKERS = [  # top %, left %, size px, seconds, delay, drawing
-    (13, 2, 84, 6, 0, '<rect x="34" y="6" width="12" height="18" rx="6" fill="#C9A7E0"/><rect x="30" y="22" width="20" height="10" rx="2" fill="#9E2A63"/><rect x="22" y="30" width="36" height="44" rx="11" fill="#F9C4D8"/><rect x="29" y="45" width="22" height="15" rx="4" fill="#FFF7E6"/>'),
+    (22, 2, 84, 6, 0, '<rect x="34" y="6" width="12" height="18" rx="6" fill="#C9A7E0"/><rect x="30" y="22" width="20" height="10" rx="2" fill="#9E2A63"/><rect x="22" y="30" width="36" height="44" rx="11" fill="#F9C4D8"/><rect x="29" y="45" width="22" height="15" rx="4" fill="#FFF7E6"/>'),
     (68, 1, 80, 7, 1.2, '<rect x="14" y="36" width="52" height="34" rx="12" fill="#D8C7F2"/><rect x="11" y="24" width="58" height="16" rx="7" fill="#F6A9C6"/><circle cx="40" cy="54" r="8" fill="#FFF7E6"/>'),
     (17, 93, 86, 8, .5, '<path d="M22 12H58L52 60H28Z" fill="#FFE3A8"/><rect x="28" y="60" width="24" height="14" rx="4" fill="#F29BB9"/><circle cx="40" cy="34" r="9" fill="#FFB86B"/>'),
     (48, 94, 66, 5, 2, '<path d="M32 8L38 30L60 36L38 42L32 64L26 42L4 36L26 30Z" fill="#FFD66E"/><path d="M62 46L65 58L77 61L65 64L62 76L59 64L47 61L59 58Z" fill="#F6A9C6"/>'),
@@ -605,6 +605,8 @@ def step_of(r):
         return 7
     if matches(text, ["cleans", "face wash", "micellar"]):
         return 1
+    if matches(text, ["lip balm", "lip mask", "lip sleeping", "lip glowy", "lip care", "lip oil"]):
+        return 8
     if re.search(r"\beyes?\b", text):
         return 5
     if matches(text, ["toner", "essence", "mist"]):
@@ -615,10 +617,10 @@ def step_of(r):
         return 4
     return 6 if moist else 3
 
-STEPS = {1: "Cleanser", 2: "Toner / Essence", 3: "Water-based Serum", 4: "Treatment / Retinol", 5: "Eye Cream", 6: "Moisturizer", 7: "Sunscreen"}
+STEPS = {1: "Cleanser", 2: "Toner / Essence", 3: "Water-based Serum", 4: "Treatment / Retinol", 5: "Eye Cream", 6: "Moisturizer", 7: "Sunscreen", 8: "Lip Care"}
 TIPS = {1: "Pat skin until just damp.", 2: "Let it sink in for about 30 sec.", 3: "Wait 30–60 sec before the next layer.",
         4: "Apply to dry skin; wait a few minutes.", 5: "Dab gently; wait 30 sec.", 6: "Wait 2–3 min before sunscreen or bed.",
-        7: "Last AM step. Wait 15 min before sun; reapply every 2 hours."}
+        7: "Last AM step. Wait 15 min before sun; reapply every 2 hours.", 8: "Apply as needed to seal in moisture."}
 
 def season_fit(r):
     step, text = step_of(r), f"{r.tertiary_category} {r.product_name} {r.ingredients}".lower()
